@@ -26,8 +26,8 @@ A modern, feature-rich notes application with AI-powered summarization, built wi
 
 1. Clone the repository:
    ```
-   git clone https://github.com/yourusername/notes-app.git
-   cd notes-app
+   git clone https://github.com/patelhashilkumar/AINotesapp.git
+   cd AINotesapp
    ```
 
 2. Create a virtual environment and activate it:
