@@ -13,14 +13,14 @@
 <i>Sign in, write or dictate a note, and get a short summary written by Google Gemini.</i></p>
 
 <p align="center">
-  <a href="#-quickstart"><b>💻 Quickstart</b></a> |
-  <a href="#-features"><b>✨ Features</b></a> |
-  <a href="#️-how-it-works"><b>🛠️ How it works</b></a>
+  <a href="#quickstart"><b>Quickstart</b></a> |
+  <a href="#features"><b>Features</b></a> |
+  <a href="#how-it-works"><b>How it works</b></a>
 </p>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## ✨ Features
+## Features
 
 | Feature | What it does |
 |---|---|
@@ -32,20 +32,15 @@
 | **Voice** | Dictate a note with browser speech recognition |
 | **Themes** | Dark and light |
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🛠️ How it works
+## How it works
 
-```mermaid
-flowchart LR
-    A["Browser<br/>templates + app.js"] -->|JSON| B["Flask<br/>app.py"]
-    B --> C[("SQLite<br/>users and notes")]
-    B --> D["Gemini API<br/>summaries"]
-```
+<p align="center"><img src="docs/assets/flow.svg" alt="Animated diagram of how AI Notes works" width="100%"></p>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 💻 Quickstart
+## Quickstart
 
 ```bash
 git clone https://github.com/patelhashilkumar/AINotesapp.git
@@ -67,9 +62,9 @@ python app.py
 
 Open **http://127.0.0.1:5000**.
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🗂️ Repository
+## Repository
 
 ```text
 app.py          Flask app: login, notes, search, summaries
@@ -81,8 +76,8 @@ notes_app.py    a separate command-line version
 render.yaml     deployment on Render
 ```
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 📄 License
+## License
 
 MIT
