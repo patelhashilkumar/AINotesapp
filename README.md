@@ -1,121 +1,88 @@
-# Notes App
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="AI Notes" width="100%">
+</p>
 
-A modern, feature-rich notes application with AI-powered summarization, built with Flask and JavaScript.
+<p align="center">
+  <img alt="Python: Flask 3.0" src="https://img.shields.io/badge/Python-Flask%203.0-3776AB?logo=python&logoColor=white">
+  <img alt="database: SQLite" src="https://img.shields.io/badge/database-SQLite-003B57?logo=sqlite&logoColor=white">
+  <img alt="AI: Gemini 2.0 Flash" src="https://img.shields.io/badge/AI-Gemini%202.0%20Flash-8E75B2?logo=googlegemini&logoColor=white">
+  <img alt="frontend: HTML + CSS + JS" src="https://img.shields.io/badge/frontend-HTML%20%2B%20CSS%20%2B%20JS-E34F26?logo=html5&logoColor=white">
+</p>
 
-## Features
+<p align="center"><b>A notes app with AI summaries</b><br>
+<i>Sign in, write or dictate a note, and get a short summary written by Google Gemini.</i></p>
 
-- **User Authentication**: Secure login and registration system
-- **Note Management**: Create, edit, and delete notes
-- **Categorization**: Organize notes by categories (Work, Personal, Ideas)
-- **AI-Powered Summaries**: Automatic note summarization using Google's Gemini AI
-- **Drag and Drop**: Intuitive reordering of notes
-- **Search Functionality**: Quickly find notes by title, content, or summary
-- **Dark/Light Mode**: Toggle between themes for comfortable viewing
-- **Voice Transcription**: Record your notes using speech recognition
-- **Responsive Design**: Works on desktop and mobile devices
+<p align="center">
+  <a href="#-quickstart"><b>💻 Quickstart</b></a> |
+  <a href="#-features"><b>✨ Features</b></a> |
+  <a href="#️-how-it-works"><b>🛠️ How it works</b></a>
+</p>
 
-## Technology Stack
+---
 
-- **Backend**: Flask (Python)
-- **Database**: SQLite with SQLAlchemy ORM
-- **Frontend**: HTML, CSS, JavaScript
-- **AI Integration**: Google Gemini API
-- **Authentication**: Flask session-based auth with password hashing
+## ✨ Features
 
-## Installation
+| Feature | What it does |
+|---|---|
+| **Accounts** | Register and sign in; passwords are stored hashed |
+| **Notes** | Create, edit, delete and drag to reorder |
+| **Categories** | Work, Personal and Ideas |
+| **AI summaries** | Gemini summarises each note, and you can ask for a new one |
+| **Search** | Find notes by title, content or summary |
+| **Voice** | Dictate a note with browser speech recognition |
+| **Themes** | Dark and light |
 
-1. Clone the repository:
-   ```
-   git clone https://github.com/patelhashilkumar/AINotesapp.git
-   cd AINotesapp
-   ```
+---
 
-2. Create a virtual environment and activate it:
-   ```
-   python -m venv venv
-   # On Windows
-   venv\Scripts\activate
-   # On macOS/Linux
-   source venv/bin/activate
-   ```
+## 🛠️ How it works
 
-3. Install dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
-
-4. Create a `.env` file in the root directory with the following content:
-   ```
-   SECRET_KEY=your-secret-key-here
-   GEMINI_API_KEY=your-gemini-api-key
-   ```
-
-5. Run the database migration:
-   ```
-   python migrate_db.py
-   ```
-
-6. Start the application:
-   ```
-   python app.py
-   ```
-
-7. Open your browser and navigate to `http://127.0.0.1:5000`
-
-## Usage
-
-### Creating Notes
-
-1. Click the "Add New Note" button
-2. Enter a title and content for your note
-3. Select a category (Work, Personal, or Ideas)
-4. Optionally, use the voice recording feature to transcribe your note
-5. Click "Save Note"
-
-### Managing Notes
-
-- **Edit**: Click on a note to view it, then click the edit button
-- **Delete**: Click the delete button on any note
-- **Reorder**: Drag and drop notes to change their order
-- **Search**: Use the search bar to find specific notes
-- **Filter**: Click on category buttons to filter notes by category
-
-### AI Summarization
-
-- Each note automatically gets an AI-generated summary
-- Click the "Regenerate Summary" button to create a new summary
-
-### Theme Toggle
-
-- Click the sun/moon icon in the top right to switch between light and dark modes
-
-## Project Structure
-
-```
-notes-app/
-├── app.py                  # Main Flask application
-├── migrate_db.py           # Database migration script
-├── requirements.txt        # Python dependencies
-├── .env                    # Environment variables
-├── static/                 # Static assets
-│   ├── css/                # Stylesheets
-│   ├── js/                 # JavaScript files
-│   └── img/                # Images
-└── templates/              # HTML templates
-    ├── index.html          # Main application page
-    └── login.html          # Login page
+```mermaid
+flowchart LR
+    A["Browser<br/>templates + app.js"] -->|JSON| B["Flask<br/>app.py"]
+    B --> C[("SQLite<br/>users and notes")]
+    B --> D["Gemini API<br/>summaries"]
 ```
 
-## Contributing
+---
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+## 💻 Quickstart
 
-## License
+```bash
+git clone https://github.com/patelhashilkumar/AINotesapp.git
+cd AINotesapp
+pip install -r requirements.txt
+```
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+Create a `.env` file next to `app.py`:
 
-## Acknowledgements
+```ini
+SECRET_KEY=any-long-random-text
+GEMINI_API_KEY=your-gemini-api-key
+```
 
-- Google Gemini AI for providing the summarization API
-- Flask and SQLAlchemy for the backend framework
-- All open-source libraries used in this project 
+```bash
+python migrate_db.py
+python app.py
+```
+
+Open **http://127.0.0.1:5000**.
+
+---
+
+## 🗂️ Repository
+
+```text
+app.py          Flask app: login, notes, search, summaries
+migrate_db.py   database setup
+templates/      index · login · register
+static/         style.css · app.js
+notes_gui.py    a separate desktop (Tkinter) version
+notes_app.py    a separate command-line version
+render.yaml     deployment on Render
+```
+
+---
+
+## 📄 License
+
+MIT
