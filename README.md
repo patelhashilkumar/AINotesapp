@@ -71,7 +71,7 @@ app.py          Flask app: login, notes, search, summaries
 migrate_db.py   database setup
 templates/      index · login · register
 static/         style.css · app.js
-notes_gui.py    a separate desktop (Tkinter) version
+notes_gui.py    a separate desktop (Tkinter) version; needs requirements-gui.txt
 notes_app.py    a separate command-line version
 render.yaml     deployment on Render
 ```

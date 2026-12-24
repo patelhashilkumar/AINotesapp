@@ -3,7 +3,7 @@ from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime
 import os
 from dotenv import load_dotenv
-import google.generativeai as genai
+from google import genai
 from werkzeug.security import generate_password_hash, check_password_hash
 from functools import wraps
 
@@ -19,7 +19,8 @@ if DATABASE_URL.startswith("postgres://"):
 
 app.config['SQLALCHEMY_DATABASE_URI'] = DATABASE_URL
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
-app.config['SECRET_KEY'] = os.getenv('SECRET_KEY', 'your-secret-key-here')
+# Without SECRET_KEY a random one is used, so logins end when the app restarts
+app.config['SECRET_KEY'] = os.getenv('SECRET_KEY') or os.urandom(32)
 db = SQLAlchemy(app)
 
 # Load API key from environment variable
@@ -27,14 +28,14 @@ api_key = os.getenv('GEMINI_API_KEY')
 if not api_key:
     print("Warning: GEMINI_API_KEY environment variable is not set")
     api_key = "dummy_key"  # Fallback for development
-genai.configure(api_key=api_key)
-model = genai.GenerativeModel('gemini-2.0-flash')  # Using the correct model name
+client = genai.Client(api_key=api_key)
+GEMINI_MODEL = os.getenv('GEMINI_MODEL') or 'gemini-3.6-flash'
 
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(80), unique=True, nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=False)
-    password_hash = db.Column(db.String(128))
+    password_hash = db.Column(db.String(256))
     notes = db.relationship('Note', backref='user', lazy=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
@@ -77,7 +78,10 @@ def login_required(f):
 def generate_summary(content):
     """Generate a summary of the note content using Gemini API"""
     try:
-        response = model.generate_content(f"Summarize this text in one or two sentences: {content}")
+        response = client.models.generate_content(
+            model=GEMINI_MODEL,
+            contents=f"Summarize this text in one or two sentences: {content}",
+        )
         return response.text
     except Exception as e:
         print(f"Error generating summary: {e}")
@@ -160,12 +164,12 @@ def update_note(note_id):
     note = Note.query.filter_by(id=note_id, user_id=session['user_id']).first_or_404()
     data = request.json
     
+    if note.content != data['content']:
+        note.summary = generate_summary(data['content'])
+    
     note.title = data['title']
     note.content = data['content']
     note.category = data.get('category', note.category)
-    
-    if note.content != data['content']:
-        note.summary = generate_summary(data['content'])
     
     db.session.commit()
     return jsonify(note.to_dict())

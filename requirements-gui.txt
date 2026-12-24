@@ -1,0 +1,2 @@
+# Only for the desktop version, notes_gui.py
+ttkthemes==3.2.2
